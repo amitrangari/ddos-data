@@ -1,0 +1,71 @@
+{
+  "generated": "2026-11-17T13:17:35.698892Z",
+  "script": "baselines-cross-dataset/ulb-lbmd-evaluation.py",
+  "dataset": "ULB/Kaggle Credit Card Fraud Detection (2013)",
+  "source": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+  "license": "DbCL 1.0 (open)",
+  "rows": 284807,
+  "fraud_rows": 492,
+  "fraud_pct": 0.172,
+  "features": "Time + V1-V28 (PCA) + log(Amount+1)",
+  "split": "70/30 stratified, seed=42",
+  "hardware": "amit-2.local",
+  "python": "3.12.3",
+  "seed": 42,
+  "results": {
+    "Logistic Regression": {
+      "f1": 0.1206,
+      "precision": 0.0648,
+      "recall": 0.8716,
+      "auroc": 0.9677,
+      "auprc": 0.7022,
+      "p99_latency_ms": 0.0268,
+      "der": {
+        "50K+_TPS": 0.1199,
+        "10K-50K_TPS": 0.1203,
+        "1K-10K_TPS": 0.1205
+      },
+      "n_train": 199364,
+      "n_test": 85443,
+      "n_fraud_test": 148,
+      "n_legit_test": 85295,
+      "fit_time_s": 0.35
+    },
+    "Random Forest": {
+      "f1": 0.7986,
+      "precision": 0.837,
+      "recall": 0.7635,
+      "auroc": 0.9717,
+      "auprc": 0.7784,
+      "p99_latency_ms": 15.5013,
+      "der": {
+        "50K+_TPS": 0.0,
+        "10K-50K_TPS": 0.0,
+        "1K-10K_TPS": 0.551
+      },
+      "n_train": 199364,
+      "n_test": 85443,
+      "n_fraud_test": 148,
+      "n_legit_test": 85295,
+      "fit_time_s": 8.808
+    },
+    "XGBoost": {
+      "f1": 0.7852,
+      "precision": 0.78,
+      "recall": 0.7905,
+      "auroc": 0.9592,
+      "auprc": 0.8274,
+      "p99_latency_ms": 0.3468,
+      "der": {
+        "50K+_TPS": 0.7308,
+        "10K-50K_TPS": 0.7671,
+        "1K-10K_TPS": 0.7798
+      },
+      "n_train": 199364,
+      "n_test": 85443,
+      "n_fraud_test": 148,
+      "n_legit_test": 85295,
+      "fit_time_s": 0.55
+    }
+  }
+}
