@@ -59,6 +59,23 @@ runs R-0058 to R-0074). All 16 JSON outputs were byte-identical to the archived
 files, and the 30 unit tests pass. `stc_timing.json` was not compared: it is a
 wall-clock measurement and depends on the machine.
 
+## Version 1.4.0 additions (Computers & Security manuscript, 2026-12)
+
+The Computers & Security manuscript ("Protocol-Coherence Scoring for Payment
+Transaction Defense: Where It Adds Detection Against Composite and Card-Testing
+Attacks") uses every v1.3.0 output above unchanged and adds two analyses. Its
+Supplement S1 numbering differs from the JCP version; its Section S1.6 maps each
+table and figure to the commands above.
+
+| Manuscript item | Command | Output | Confidence |
+|-|-|-|-|
+| Limitation L6, Supplement S1.5 (R-11 on the bundled synthetic card dataset) | `python3 -I card-dataset-check/r11_electricsheep.py data/ng-card-auth/parts . card-dataset-check/r11_electricsheep.json` | `card-dataset-check/r11_electricsheep.json` | Verified (bundled data) |
+| Table S4 ULB column, Supplement S1.5 (inline classifiers on ULB real card transactions) | `python3 -I baselines-cross-dataset/ulb-lbmd-evaluation.py <path>/creditcard.csv` (ULB/Kaggle `mlg-ulb/creditcardfraud`, DbCL 1.0, not redistributed) | `baselines-cross-dataset/ulb-lbmd-results.json`, `ulb-lbmd-results.md` | Verified for detection metrics; latencies are machine dependent |
+
+## Clean-copy verification (1.4.0)
+
+See CHANGELOG.md, v1.4.0, for the clean-copy check of the two new analyses.
+
 ## Earlier numbering (Empirical Software Engineering version, 2026-08)
 
 | ESE item | JCP item |
@@ -87,7 +104,7 @@ the path printed near the top of each script.
 
 | Script | Grounds | Dataset | Bundled? |
 |---|---|---|---|
-| `calibrate_fdce_from_real_data.py` | Section 5.5 FDCE / R-11 threshold (synthetic card dataset; see its dataset card) | Nigerian Banking Card Transactions | **Yes** (`data/ng-card-auth/`) |
+| `calibrate_fdce_from_real_data.py` | Earlier manuscript versions only (2026-08 to 2026-10): R-11 threshold. Not used by the current manuscript, where R-11 is calibrated by `calibrate_r11_multilook.py`; kept for the record (see `data/ng-card-auth/NOTICE.md`) | Nigerian Banking Card Transactions (synthetic) | **Yes** (`data/ng-card-auth/`) |
 | `calibrate_applayer_from_real_data.py` | Section 4.9 arrival-model / IAT separation | APA-DDoS | Fetched by `download_apa_ddos.py` (not redistributed; see README.md) |
 | `calibrate_bim_js_cusum.py` | Tables 8 and 10 (BIM JS-CUSUM parameters) | Synthetic Monte Carlo (organic seasonality model); no external dataset | N/A |
 | `calibrate_drift_from_real_data.py` | BIM organic-drift bound (gap G4) | CESNET-TLS-Year22 (Zenodo doi:10.5281/zenodo.10608607) | No (external) |

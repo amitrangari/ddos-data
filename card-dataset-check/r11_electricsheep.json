@@ -1,0 +1,63 @@
+{
+ "rows": 3000000,
+ "decline_rate": 0.07804466666666666,
+ "referral_rate": 0.0019653333333333333,
+ "decline_reason_shares": {
+  "invalid_pin": 0.2504,
+  "expired_card": 0.2502,
+  "suspected_fraud": 0.2498,
+  "insufficient_funds": 0.2497
+ },
+ "de39_codes": {
+  "00": 2759970,
+  "05": 234134,
+  "01": 5896
+ },
+ "max_tx_per_minute_all": 19,
+ "max_tx_per_minute_per_mcc": 8,
+ "mcc_day": {
+  "n": 10220,
+  "decline_share_p01": 0.02987910447761194,
+  "p50": 0.07735598157324003,
+  "p99": 0.13442995108491151,
+  "max": 0.19696969696969696
+ },
+ "mcc_decline_share": {
+  "4814": 0.0784,
+  "4899": 0.0778,
+  "4900": 0.0785,
+  "5311": 0.0766,
+  "5411": 0.0775,
+  "5499": 0.0775,
+  "5541": 0.0786,
+  "5651": 0.0779,
+  "5732": 0.077,
+  "5812": 0.0785,
+  "5814": 0.0773,
+  "5912": 0.0785,
+  "5999": 0.0778,
+  "7523": 0.0787
+ },
+ "decline_share_fraud_vs_not": {
+  "false": 0.0781,
+  "true": 0.0759
+ },
+ "native": {
+  "eligible_family_days": 0,
+  "fired_family_days": 0,
+  "max_statistic": -1.0,
+  "exact95_upper_if_zero": null
+ },
+ "rescaled_1_per_s": {
+  "eligible_family_days": 10220,
+  "fired_family_days": 0,
+  "max_statistic": 0.183,
+  "exact95_upper_if_zero": 0.00036088197544215106
+ },
+ "rescaled_100_per_min": {
+  "eligible_family_days": 10220,
+  "fired_family_days": 0,
+  "max_statistic": 0.1519,
+  "exact95_upper_if_zero": 0.00036088197544215106
+ }
+}
