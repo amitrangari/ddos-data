@@ -74,7 +74,20 @@ table and figure to the commands above.
 
 ## Clean-copy verification (1.4.0)
 
-See CHANGELOG.md, v1.4.0, for the clean-copy check of the two new analyses.
+From a fresh clone of the v1.4.0 release branch:
+
+- `card-dataset-check/r11_electricsheep.py` with Python 3.11 and the pinned
+  requirements: output identical to the checked-in JSON.
+- `baselines-cross-dataset/ulb-lbmd-evaluation.py`: the checked-in output was
+  produced with Python 3.12.3, scikit-learn 1.8.0 and xgboost 3.2.0. Rerun in
+  that environment, and also with Python 3.11, scikit-learn 1.8.0 and xgboost
+  2.1.4, every detection metric (F1, precision, recall, AUROC, AUPRC) of all
+  three models is identical. **Use scikit-learn 1.8.0 for this script:** with
+  scikit-learn 1.9.1 the logistic-regression and XGBoost metrics are still
+  identical, but the random forest gives F1 0.760 and AUPRC 0.791 instead of
+  0.799 and 0.778. P99 latencies are wall-clock measurements and differ from
+  run to run and machine to machine (XGBoost 0.29 to 0.35 ms here, against
+  0.347 ms archived).
 
 ## Earlier numbering (Empirical Software Engineering version, 2026-08)
 

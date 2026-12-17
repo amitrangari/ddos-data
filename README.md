@@ -78,7 +78,10 @@ ddos-data/
 │
 ├── baselines-cross-dataset/      Companion-survey baselines (TAADA, ACS-GUARD, BIN-WATCH, LBMD) and the
 │                                  cross-dataset validation scripts (CICDDoS2019, UNSW-NB15,
-│                                  BCCC-cPacket-Cloud-DDoS-2024, CTU-13) used in Section VII.C
+│                                  BCCC-cPacket-Cloud-DDoS-2024, CTU-13) used in Section VII.C, and the
+│                                  ULB credit-card fraud classifier check (ulb-lbmd-evaluation.py, v1.4.0)
+│
+├── card-dataset-check/           R-11 run on the bundled synthetic card dataset (v1.4.0; see NOTICE)
 │
 ├── k8s-testbed/                  Kubernetes payment-microservices testbed: k8s/ manifests, docker/ service
 │                                  sources (gateway, auth, ACS, BIN lookup, rate limiter, metrics, load +
@@ -130,6 +133,7 @@ fetched from their canonical source:
 | IoT-23 | `calibrate_scale_from_real_data.py` | Stratosphere Laboratory / Zenodo |
 | RCAEval RE2-TT, Alibaba cluster-trace-v2021 | `calibrate_latency_from_real_data.py` | RCAEval benchmark; Alibaba public cluster traces |
 | CICDDoS2019, UNSW-NB15, BCCC-cPacket-Cloud-DDoS-2024, CTU-13 | `baselines-cross-dataset/*.py` | Canadian Institute for Cybersecurity; UNSW; BCCC; Stratosphere Lab |
+| ULB credit-card fraud (2013) | `baselines-cross-dataset/ulb-lbmd-evaluation.py` (path to `creditcard.csv` as argument) | Kaggle `mlg-ulb/creditcardfraud` (DbCL 1.0) |
 
 For any of these five `calibrate_*_from_real_data.py` scripts, either set
 `DDOS_RAW_DATA_ROOT=/path/to/your/copy` or place the dataset under

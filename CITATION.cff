@@ -8,10 +8,10 @@ authors:
     affiliation: "JPMorgan Chase & Co."
     email: amitrangari@ieee.org
     orcid: "https://orcid.org/0009-0009-9419-1015"
-version: 1.3.1
-# Must equal the Zenodo publication date of v1.3.1 (the GitHub release date); update at release.
+version: 1.4.0
+# Must equal the Zenodo publication date of v1.4.0 (the GitHub release date); update at release.
 # Update before tagging if the release is not published on this date.
-date-released: "2026-11-02"
+date-released: "2026-12-17"
 repository-code: "https://github.com/amitrangari/ddos-data"
 license: MIT
 # Concept DOI: always resolves to the latest archived version.
@@ -21,8 +21,8 @@ identifiers:
     value: 10.5281/zenodo.22005891
     description: "Concept DOI (all versions; resolves to the latest)."
   - type: doi
-    value: 10.5281/zenodo.23787877
-    description: "Previous version, v1.3.0. v1.3.1 is a new version of it (metadata-only: creator list and release date)."
+    value: 10.5281/zenodo.23904199
+    description: "Previous version, v1.3.1. v1.4.0 is a new version of it (adds the ULB classifier check and the R-11 card-dataset check)."
 keywords:
   - DDoS
   - payment processing
@@ -32,7 +32,7 @@ keywords:
   - conformance checking
 preferred-citation:
   type: article
-  title: "Transaction Intent Graph: Semantic Cross-Layer Defense Orchestration for Payment Transaction Systems"
+  title: "Protocol-Coherence Scoring for Payment Transaction Defense: Where It Adds Detection Against Composite and Card-Testing Attacks"
   authors:
     - family-names: Rangari
       given-names: "Amit J."
