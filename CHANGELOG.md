@@ -1,5 +1,45 @@
 # Changelog
 
+## v1.4.0 (2026-12-17, must equal the GitHub release / Zenodo publication date)
+
+Accompanies the Computers & Security manuscript ("Protocol-Coherence Scoring for Payment Transaction Defense: Where It Adds Detection Against Composite and Card-Testing Attacks"). New version of
+v1.3.1 (10.5281/zenodo.23904199). All v1.3.0 code, data and results are unchanged.
+
+Added
+
+- `baselines-cross-dataset/ulb-lbmd-evaluation.py`, `ulb-lbmd-results.json`,
+  `ulb-lbmd-results.md`: logistic regression, random forest and XGBoost inline
+  classifiers on the ULB/Kaggle credit-card fraud dataset (real cardholder
+  transactions, 284,807 rows, 0.173% fraud; not redistributed). Manuscript
+  Table S4 and Supplement S1.5. Committed after v1.3.1 (2026-11-17), first
+  released here.
+- `card-dataset-check/r11_electricsheep.py`, `r11_electricsheep.json`: the
+  package's R-11 detector, unchanged, on the bundled synthetic card dataset with
+  merchant category standing in for BIN family. 0 fires in 10,220 eligible
+  category-days (largest excess 0.18 against the 0.45 threshold). Manuscript
+  Limitation L6 and Supplement S1.5.
+
+Changed (documentation only)
+
+- `data/ng-card-auth/NOTICE.md`: the "Why this dataset is bundled" section said
+  the dataset was the empirical source of the R-11 threshold (p99 0.712,
+  Cohen's d 7.67). That was true of earlier manuscript versions only; it now
+  says what the current manuscript uses the dataset for.
+- `REPRODUCTION.md`: v1.4.0 map and clean-copy check; the
+  `calibrate_fdce_from_real_data.py` row is relabelled as earlier versions only.
+  The ULB script needs scikit-learn 1.8.0 to reproduce the random-forest row
+  (see REPRODUCTION.md).
+- `README.md`: directory map and dataset table list the two additions.
+- `CITATION.cff`, `.zenodo.json`: version 1.4.0, previous-version DOI v1.3.1,
+  title of the accompanying manuscript.
+- `SHA256SUMS` regenerated (now covers the added files).
+
+Clean copy
+
+- From a fresh clone of `release/v1.4.0`, the R-11 check reproduces its JSON
+  exactly (Python 3.11, pinned requirements), and the ULB check reproduces every
+  detection metric with scikit-learn 1.8.0; latencies are machine dependent.
+
 ## v1.3.1 (2026-11-02, must equal the GitHub release / Zenodo publication date)
 
 Metadata-only release. New version of v1.3.0 (10.5281/zenodo.23787877).
