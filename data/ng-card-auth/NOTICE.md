@@ -22,13 +22,24 @@ the file was split into four parts (see "Modifications").
 
 ## Why this dataset is bundled here
 
-This dataset is cited in the TIG-CDO manuscript (electricsheepafrica 2026) and is the
-empirical source for the FDCE / R-11 decline-code
-calibration reported in Section VI.I (organic decline-code p99 = 0.712, false-positive rate
-0.023%, Cohen's *d* = 7.67 versus the simulated FDCE attack). The Apache-2.0 license permits
-redistribution, so — unlike the APA-DDoS dataset in this same package, whose license is
-unconfirmed — this dataset is included here as data, not just as a pointer, so the FDCE
-calibration in `calibrate_fdce_from_real_data.py` is fully reproducible offline.
+This dataset is cited in the TIG-CDO manuscript (electricsheepafrica 2026). It is synthetic
+(per its dataset card) and comes from a third-party generator, so it is used only as an
+independent-generator check, never as real traffic. Since v1.4.0 the manuscript reports one
+check on it: `card-dataset-check/r11_electricsheep.py` runs the package's R-11 detector
+(baseline-excess statistic) with merchant category standing in for BIN family; output
+`card-dataset-check/r11_electricsheep.json`. The dataset cannot test the manuscript's assumed
+organic decline-code mix: every decline carries DE39 code 05 and the four decline reasons
+occur in equal shares.
+
+Earlier manuscript versions (2026-08 to 2026-10) cited `calibrate_fdce_from_real_data.py` on
+this dataset as the source of the R-11 threshold (p99 = 0.712, false-positive rate 0.023%,
+Cohen's *d* = 7.67). The current manuscript does not use those numbers: R-11 is calibrated by
+`calibrate_r11_multilook.py` on synthetic organic traffic. The script and its output
+`fdce_calibration.json` are kept unchanged for the record.
+
+The Apache-2.0 license permits redistribution, so (unlike the APA-DDoS dataset in this
+package, whose license is unconfirmed) the data itself is included and the check above runs
+offline.
 
 ## Attribution
 
