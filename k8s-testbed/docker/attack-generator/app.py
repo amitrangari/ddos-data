@@ -38,6 +38,34 @@ RAMP_DURATION_S = int(os.getenv("RAMP_DURATION_S", "60"))
 INITIAL_INTENSITY_PCT = float(os.getenv("INITIAL_INTENSITY_PCT", "0.20"))
 
 # ---------------------------------------------------------------------------
+# Target guard: this generator may only send traffic to the testbed's own
+# services. Any other host in the *_URL settings stops the service at start.
+# ---------------------------------------------------------------------------
+from urllib.parse import urlparse
+
+ALLOWED_TARGET_HOSTS = {
+    "payment-gateway", "bin-lookup-service", "auth-service", "acs-service",
+    "rate-limiter", "metrics-collector", "localhost", "127.0.0.1",
+}
+
+
+def _check_targets() -> None:
+    for name, url in {
+        "PAYMENT_GATEWAY_URL": PAYMENT_GATEWAY_URL,
+        "BIN_LOOKUP_URL": BIN_LOOKUP_URL,
+        "AUTH_SERVICE_URL": AUTH_SERVICE_URL,
+        "ACS_SERVICE_URL": ACS_SERVICE_URL,
+    }.items():
+        host = (urlparse(url).hostname or "").lower()
+        if host not in ALLOWED_TARGET_HOSTS and not host.endswith(".payment-testbed.svc.cluster.local"):
+            raise SystemExit(
+                f"{name}={url!r} is not a testbed service; refusing to send attack traffic outside the testbed."
+            )
+
+
+_check_targets()
+
+# ---------------------------------------------------------------------------
 # State
 # ---------------------------------------------------------------------------
 _attack_active = False

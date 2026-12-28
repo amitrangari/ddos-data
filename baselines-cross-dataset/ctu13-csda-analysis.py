@@ -9,11 +9,12 @@ Focuses on Scenario 4 (rbot-dos) and Scenario 9 (Neris DDoS).
 import pandas as pd
 import numpy as np
 import json
+import os
 from pathlib import Path
 from collections import Counter
 
-DATA_DIR = Path("/Volumes/1TB-SSD/ddos-data/01-benchmark/ctu-13/CTU-13-Dataset")
-RESULTS_DIR = Path("/Users/rohinirangari/amit/papers/ddos/scripts")
+DATA_DIR = Path(os.environ.get("TIGCDO_DATA_ROOT", "data/external")) / "01-benchmark/ctu-13/CTU-13-Dataset"
+RESULTS_DIR = Path(__file__).resolve().parent  # results JSON are written next to this script
 
 def load_binetflow(scenario_num):
     """Load a CTU-13 binetflow file."""

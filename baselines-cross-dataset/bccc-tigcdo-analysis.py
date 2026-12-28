@@ -14,10 +14,11 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import f1_score, precision_score, recall_score, classification_report
 import time
 import json
+import os
 from pathlib import Path
 
-DATA_PATH = Path("/Volumes/1TB-SSD/ddos-data/07-sdn-cloud/bccc-cloud-2024/bccc-cpacket-cloud-ddos-2024-merged.parquet")
-RESULTS_DIR = Path("/Users/rohinirangari/amit/papers/ddos/scripts")
+DATA_PATH = Path(os.environ.get("TIGCDO_DATA_ROOT", "data/external")) / "07-sdn-cloud/bccc-cloud-2024/bccc-cpacket-cloud-ddos-2024-merged.parquet"
+RESULTS_DIR = Path(__file__).resolve().parent  # results JSON are written next to this script
 
 def load_data():
     """Load BCCC-Cloud-2024."""

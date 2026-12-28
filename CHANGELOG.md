@@ -1,5 +1,38 @@
 # Changelog
 
+## v1.5.0 (2026-12-28, must equal the GitHub release / Zenodo publication date)
+
+Security hardening. New version of v1.4.0 (10.5281/zenodo.25337865). No code
+path, dataset or result used by the manuscript changes; every checked-in
+output is byte-identical to v1.4.0.
+
+Changed
+
+- `k8s-testbed/docker-compose.yaml`: host ports 8080 (payment-gateway), 9090
+  (metrics-collector) and 8089 (Locust web UI) now bind to `127.0.0.1` only.
+  Before, they were reachable from every network the host was on.
+- `k8s-testbed/k8s/services.yaml`: the payment-gateway, metrics-collector and
+  load-generator services are `ClusterIP` instead of `LoadBalancer`. Reach them
+  with `kubectl -n payment-testbed port-forward svc/<name> <port>`.
+- `k8s-testbed/docker/load-generator/locustfile.py`: refuses to run (and stops
+  each simulated user) unless the target host is the testbed payment-gateway.
+  The Locust web UI lets its user type any host.
+- `k8s-testbed/docker/attack-generator/app.py`: exits at start if any `*_URL`
+  setting names a host outside the testbed services.
+- `baselines-cross-dataset/{bccc-tigcdo-analysis,ctu13-csda-analysis,lbmd-unsw-nb15-crossval,calibrate_from_cicdddos2019}.py`:
+  dataset locations come from `TIGCDO_DATA_ROOT` (default `data/external`)
+  instead of hard-coded local paths; results JSON are written next to each
+  script. `cross-dataset-results.md` and `ZENODO_UPLOAD_GUIDE.md` no longer
+  contain local paths.
+
+Repository history
+
+- The git history was rewritten on 2026-12-28 to remove two former
+  co-authors' personal email addresses from `CITATION.cff` in v1.0.0 to v1.3.0
+  (their `SHA256SUMS` lines were updated to match). All commit hashes and tag
+  targets changed; file contents are otherwise identical. Zenodo archives of
+  earlier versions are unaffected.
+
 ## v1.4.0 (2026-12-17, must equal the GitHub release / Zenodo publication date)
 
 Accompanies the Computers & Security manuscript ("Protocol-Coherence Scoring for Payment Transaction Defense: Where It Adds Detection Against Composite and Card-Testing Attacks"). New version of

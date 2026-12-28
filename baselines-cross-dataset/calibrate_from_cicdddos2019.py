@@ -22,7 +22,7 @@ import glob
 import os
 from scipy import stats
 
-BASE = "/Volumes/1TB-SSD/amit/dodos-data/01-benchmark/cic-ddos2019"
+BASE = os.path.join(os.environ.get("TIGCDO_DATA_ROOT", "data/external"), "01-benchmark", "cic-ddos2019")
 SLA_MS = 50.0
 SEED = 42
 rng = np.random.default_rng(SEED)

@@ -89,6 +89,20 @@ From a fresh clone of the v1.4.0 release branch:
   run to run and machine to machine (XGBoost 0.29 to 0.35 ms here, against
   0.347 ms archived).
 
+## Version 1.5.0 (security hardening, 2026-12)
+
+No manuscript item changes. Every command above runs as before, with two notes:
+
+- The cross-dataset scripts in `baselines-cross-dataset/` read the public datasets
+  from `$TIGCDO_DATA_ROOT` (default `data/external`), laid out as
+  `01-benchmark/unsw-nb15/`, `01-benchmark/ctu-13/CTU-13-Dataset/`,
+  `01-benchmark/cic-ddos2019/` and `07-sdn-cloud/bccc-cloud-2024/`. They write their
+  JSON next to the script.
+- The testbed's host ports listen on `127.0.0.1` only. On Kubernetes, use
+  `kubectl -n payment-testbed port-forward svc/payment-gateway 8080` (and likewise
+  `metrics-collector 9090:8080`, `load-generator 8089`). The load and attack
+  generators refuse any target outside the testbed.
+
 ## Earlier numbering (Empirical Software Engineering version, 2026-08)
 
 | ESE item | JCP item |

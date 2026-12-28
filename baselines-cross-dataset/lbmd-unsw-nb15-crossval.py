@@ -16,10 +16,11 @@ from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
 from sklearn.metrics import f1_score, precision_score, recall_score, roc_auc_score
 import time
 import json
+import os
 from pathlib import Path
 
-DATA_DIR = Path("/Volumes/1TB-SSD/ddos-data/01-benchmark/unsw-nb15")
-RESULTS_DIR = Path("/Users/rohinirangari/amit/papers/ddos/scripts")
+DATA_DIR = Path(os.environ.get("TIGCDO_DATA_ROOT", "data/external")) / "01-benchmark/unsw-nb15"
+RESULTS_DIR = Path(__file__).resolve().parent  # results JSON are written next to this script
 
 # LBMD latency budgets (from Paper 1)
 LATENCY_BUDGETS_MS = [1, 2, 5, 10, 50]

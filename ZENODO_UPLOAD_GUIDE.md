@@ -8,7 +8,7 @@ concept DOI, so the manuscript's citation of 10.5281/zenodo.22005891 does not ch
 ## 1. Commit and push
 
 ```bash
-cd /Volumes/4TB/research-data-and-code/zenado/ddos-data
+cd ddos-data   # your clone of this repository
 git add -A
 git commit -m "v1.1.0: bundle card-auth data without LFS; add testbed, scenarios, calibration outputs"
 git push origin main

@@ -19,7 +19,10 @@ import os
 import random
 import time
 
-from locust import HttpUser, between, task
+from urllib.parse import urlparse
+
+from locust import HttpUser, between, events, task
+from locust.exception import StopUser
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -27,6 +30,25 @@ from locust import HttpUser, between, task
 NUM_LEGIT_BINS = int(os.getenv("NUM_LEGIT_BINS", "10000"))
 ZIPF_ALPHA = 1.5
 TIME_VARIATION = os.getenv("LOCUST_TIME_VARIATION", "false").lower() == "true"
+
+# ---------------------------------------------------------------------------
+# Target guard: load may only go to the testbed. The web UI lets its user type
+# any host, so every start and every simulated user checks the target first.
+# ---------------------------------------------------------------------------
+ALLOWED_TARGET_HOSTS = {"payment-gateway", "localhost", "127.0.0.1"}
+
+
+def _target_allowed(url) -> bool:
+    host = (urlparse(url or "").hostname or "").lower()
+    return host in ALLOWED_TARGET_HOSTS or host.endswith(".payment-testbed.svc.cluster.local")
+
+
+@events.test_start.add_listener
+def _guard_target(environment, **_kwargs):
+    if not _target_allowed(environment.host):
+        print(f"Refusing to run: {environment.host!r} is not the testbed payment-gateway.")
+        if environment.runner is not None:
+            environment.runner.quit()
 
 # ---------------------------------------------------------------------------
 # BIN table: Zipf weights over NUM_LEGIT_BINS prefixes
@@ -80,6 +102,10 @@ def _time_of_day_multiplier() -> float:
 class PaymentUser(HttpUser):
     # Wait between 100ms-500ms between tasks (simulates human-paced payment flow)
     wait_time = between(0.1, 0.5)
+
+    def on_start(self):
+        if not _target_allowed(self.host):
+            raise StopUser()
 
     @task(85)
     def authorize(self):

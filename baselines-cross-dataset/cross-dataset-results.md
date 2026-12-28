@@ -83,11 +83,11 @@
 
 ```
 Cross-dataset validation data:
-- UNSW-NB15: /Volumes/1TB-SSD/ddos-data/01-benchmark/unsw-nb15/ (754MB, CSV)
-- BCCC-Cloud-2024: /Volumes/1TB-SSD/ddos-data/07-sdn-cloud/bccc-cloud-2024/ (54MB, Parquet)
-- CTU-13: /Volumes/1TB-SSD/ddos-data/01-benchmark/ctu-13/ (1.9GB, binetflow)
-- CSE-CIC-IDS2018: /Volumes/1TB-SSD/ddos-data/01-benchmark/cse-cic-ids2018/ (6.4GB, CSV)
-- CICDDoS2019: /Volumes/1TB-SSD/ddos-data/01-benchmark/cic-ddos2019/ (13GB, CSV)
+- UNSW-NB15: $TIGCDO_DATA_ROOT/01-benchmark/unsw-nb15/ (754MB, CSV)
+- BCCC-Cloud-2024: $TIGCDO_DATA_ROOT/07-sdn-cloud/bccc-cloud-2024/ (54MB, Parquet)
+- CTU-13: $TIGCDO_DATA_ROOT/01-benchmark/ctu-13/ (1.9GB, binetflow)
+- CSE-CIC-IDS2018: $TIGCDO_DATA_ROOT/01-benchmark/cse-cic-ids2018/ (6.4GB, CSV)
+- CICDDoS2019: $TIGCDO_DATA_ROOT/01-benchmark/cic-ddos2019/ (13GB, CSV)
 
 Analysis scripts:
 - scripts/lbmd-unsw-nb15-crossval.py (LBMD cross-dataset validation)

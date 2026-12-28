@@ -10,7 +10,7 @@ version: "3.9"
 #   docker compose down
 #
 # Services are on the shared "payment-net" network.
-# External ports: payment-gateway:8080, metrics-collector:9090
+# Host ports (bound to 127.0.0.1 only): payment-gateway:8080, metrics-collector:9090, Locust UI:8089
 # =============================================================================
 
 networks:
@@ -26,7 +26,7 @@ services:
     build: ./docker/payment-gateway
     container_name: payment-gateway
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     networks:
       - payment-net
     environment:
@@ -171,7 +171,7 @@ services:
     build: ./docker/metrics-collector
     container_name: metrics-collector
     ports:
-      - "9090:8080"
+      - "127.0.0.1:9090:8080"
     networks:
       - payment-net
     environment:
@@ -199,7 +199,7 @@ services:
     build: ./docker/load-generator
     container_name: load-generator
     ports:
-      - "8089:8089"
+      - "127.0.0.1:8089:8089"
     networks:
       - payment-net
     environment:
